@@ -5,7 +5,7 @@ An interactive Machine Learning application that predicts California house price
 ## 🚀 Live Demo
 
 **Streamlit Application:**  
-https://house-price-prediction-mhkszj3z6auuf7mqwcpbcc.streamlit.app/
+https://house-price-prediction-arwbaaufhp5xvjhvg8jyjb.streamlit.app/
 
 **GitHub Repository:**  
 https://github.com/UkAnonymous/House-price-prediction
