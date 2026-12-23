@@ -1,156 +1,229 @@
 # 🏠 PriceWise – House Price Prediction App
 
+An interactive Machine Learning application that predicts California house prices using a trained Random Forest model. PriceWise allows users to explore house-price predictions, understand important features and analyse how changing individual features affects predicted prices.
+
+## 🚀 Live Demo
+
+**Streamlit Application:**  
+https://house-price-prediction-mhkszj3z6auuf7mqwcpbcc.streamlit.app/
+
+**GitHub Repository:**  
+https://github.com/UkAnonymous/House-price-prediction
+
 ## 📌 Project Overview
 
-PriceWise is a Machine Learning-based web application that predicts house prices using the California Housing dataset. It uses a trained Random Forest/selected regression model and provides an interactive interface where users can enter house details and receive an estimated property price.
+PriceWise is a house price prediction project developed as part of my remote Machine Learning internship at SkillMe.
 
-This project was developed as part of my Week 3 Machine Learning Internship at SkillMe.
+The project uses the California Housing Dataset and a Random Forest Regressor to estimate house prices based on different housing and geographical features.
 
-## 🎯 Objectives
+The application provides an interactive interface where users can enter house details, view predicted prices, explore what-if scenarios and understand the factors influencing model predictions.
 
-- Build an interactive house price prediction application using Streamlit.
-- Integrate the trained Machine Learning model from Week 2.
-- Allow users to enter house features using sliders.
-- Display predicted house prices in dollars.
-- Validate user inputs and handle errors.
-- Visualize house price distribution using a histogram.
+## ✨ Features
+
+- **House Price Prediction:** Predicts estimated house prices using a trained Random Forest model.
+- **Interactive Input Sliders:** Allows users to adjust housing features through the Streamlit sidebar.
+- **What-if Explorer:** Shows how predicted house prices change when one selected feature is varied across 30 values.
+- **California Housing Map:** Displays 2,000 geographical observations using latitude and longitude.
+- **Feature Importance:** Visualizes the most influential features used by the Random Forest model.
+- **Prediction Visualization:** Displays the predicted price alongside the house price distribution.
+- **Input Validation:** Handles invalid input values and missing model files.
+- **Interactive Dashboard:** Provides a simple and user-friendly interface.
 
 ## 🛠️ Technologies Used
 
-- Python
-- Streamlit
-- Pandas
-- NumPy
-- Matplotlib
-- Scikit-learn
-- Joblib
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Scikit-learn | Machine Learning |
+| Random Forest Regressor | House price prediction |
+| Joblib | Saving and loading the trained model |
+| Streamlit | Web application development |
 
 ## 📊 Dataset
 
 **California Housing Dataset**
 
-The project uses the California Housing dataset, which contains information about houses and their surrounding areas.
+The project uses the California Housing Dataset, which contains housing and geographical information based on 1990 U.S. Census data.
 
-The original features include:
+### Dataset Features
 
-1. MedInc – Median income
-2. HouseAge – Average house age
-3. AveRooms – Average number of rooms
-4. AveBedrms – Average number of bedrooms
-5. Population – Population of the area
-6. AveOccup – Average occupancy
-7. Latitude – Geographic latitude
-8. Longitude – Geographic longitude
+- MedInc – Median income
+- HouseAge – Median house age
+- AveRooms – Average number of rooms
+- AveBedrms – Average number of bedrooms
+- Population – Population of the block group
+- AveOccup – Average household occupancy
+- Latitude – Geographical latitude
+- Longitude – Geographical longitude
 
 ### Feature Engineering
 
-An additional feature, Bedroom_Ratio, was created in Week 2.
-
-Formula:
+An additional feature called `Bedroom_Ratio` was created:
 
 `Bedroom_Ratio = AveBedrms / AveRooms`
 
-The application calculates this feature automatically to maintain compatibility with the trained model.
+This feature represents the ratio of average bedrooms to average rooms.
 
 ## 🤖 Machine Learning Model
 
-The trained model was developed and evaluated in Week 2.
+The project uses a **Random Forest Regressor** for house price prediction.
 
-The model was saved using Joblib:
+The model was trained using the California Housing Dataset and evaluated using regression evaluation techniques.
+
+The trained model is saved using Joblib as:
 
 `price_model.joblib`
 
-The Streamlit application loads this saved model and uses it to generate predictions.
+The saved model is loaded by the Streamlit application to generate predictions without retraining every time the application runs.
 
-## ✨ Application Features
+### Model Feature Importance
 
-- Interactive sliders for entering house details.
-- Instant house price predictions.
-- Estimated price displayed in dollars.
-- Histogram showing the distribution of house prices.
-- Input validation to prevent invalid values.
-- Error handling when the saved model file is missing.
-- Cached model loading for improved performance.
+The trained model produced the following top three feature-importance scores:
 
-## 📂 Project Structure
+| Feature | Importance |
+|---|---:|
+| MedInc | 55.99% |
+| AveOccup | 13.67% |
+| Latitude | 8.10% |
+
+Median income was the most influential feature in the model according to these importance scores.
+
+*Note: Feature importance describes the model's use of features and does not establish real-world causation.*
+
+## 📁 Project Structure
 
 ```text
-PriceWise/
+House-price-prediction/
 │
 ├── app.py
 ├── price_model.joblib
 ├── requirements.txt
 ├── README.md
-└── Week2_House_Price_Prediction.ipynb
+└── house_price_prediction (4).ipynb
 ```
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+Follow these steps to run PriceWise on your local computer.
+
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_LINK
+git clone https://github.com/UkAnonymous/House-price-prediction.git
 ```
 
-### 2. Navigate to the project folder
+### 2. Navigate to the Project Folder
 
 ```bash
-cd PriceWise
+cd House-price-prediction
 ```
 
-### 3. Install dependencies
+### 3. Create a Virtual Environment
 
 ```bash
+python -m venv venv
+```
+
+Activate the environment on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Run the application
+### 5. Run the Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your default web browser.
+### 6. Open the Application
 
-## 🧪 Testing
+Open the following address in your browser if it does not open automatically:
 
-The application should be tested with different input combinations:
+```text
+http://localhost:8501
+```
 
-1. Normal house feature values.
-2. Low-income area values.
-3. High-income area values.
-4. Extreme feature values.
-5. Invalid bedroom-to-room combinations.
+**Important:** Keep `price_model.joblib` in the same project directory as `app.py`. Use a compatible scikit-learn version matching the environment used to save the model.
 
-Additional checks:
+## 📸 Application Screenshots
 
-- Verify that changing sliders updates the prediction.
-- Compare an application prediction with the corresponding notebook prediction.
-- Temporarily remove the model file to verify error handling.
-- Restore the model file after testing.
+Add your actual application screenshots here after saving them in a folder named `screenshots`.
 
-## 📈 Week 3 Learning Outcomes
+### 1. House Price Prediction Dashboard
 
-Through this project, I learned:
+![PriceWise Dashboard](screenshots/dashboard.png)
 
-- How to build interactive web applications using Streamlit.
-- How to integrate a saved Machine Learning model into a web application.
-- How to maintain the correct feature names and order during prediction.
-- How to perform input validation.
-- How to handle missing model files.
-- How to visualize predictions using Matplotlib.
+### 2. What-if Price Explorer
 
-## 🚀 Future Improvements
+![What-if Explorer](screenshots/what-if.png)
 
-- Deploy the application online.
-- Add a comparison feature for two different houses.
-- Improve the user interface.
-- Experiment with additional Machine Learning algorithms.
+### 3. California Housing Map
+
+![California Housing Map](screenshots/map.png)
+
+### 4. Feature Importance
+
+![Feature Importance](screenshots/feature-importance.png)
+
+## 📈 Week 2 Model Evaluation
+
+The model development stage included Decision Tree depth experiments, Random Forest training and cross-validation.
+
+Add your actual Week 2 evaluation results below:
+
+| Model | Evaluation Metric | Result |
+|---|---|---|
+| Decision Tree (Depth 3) | MAE | Add actual result |
+| Decision Tree (Depth 5) | MAE | Add actual result |
+| Decision Tree (Depth 10) | MAE | Add actual result |
+| Decision Tree (Depth 20) | MAE | Add actual result |
+| Random Forest | MAE | Add actual result |
+| Random Forest | 5-Fold CV MAE | Add actual result |
+
+## ⚠️ Limitations
+
+- Predictions are estimates and not actual property valuations.
+- The dataset represents California housing observations based on 1990 census data.
+- The model may not reflect current real estate market conditions.
+- The project is trained on California data and may not generalize to other geographical regions.
+- Feature importance and what-if analysis describe model behaviour, not causal relationships.
+- The application depends on the saved trained model and compatible Python dependencies.
+
+## 🔮 Future Improvements
+
+- Integrate more recent housing datasets.
+- Improve prediction accuracy through hyperparameter tuning.
+- Add more geographical and economic features.
+- Develop a dedicated Android application.
+- Explore additional Machine Learning algorithms.
+
+## 🎓 Internship Project
+
+**Project:** PriceWise – House Price Prediction App  
+**Domain:** Machine Learning  
+**Internship:** Remote Machine Learning Internship at SkillMe
+
+This project helped me gain practical experience in data preprocessing, feature engineering, regression modelling, model evaluation, visualization and deploying a Machine Learning application using Streamlit.
 
 ## 👨‍💻 Author
 
 **Sahil Sutar**
 
-Machine Learning Intern – SkillMe
+B.Tech – Electronics and Telecommunication Engineering
 
-**Project:** PriceWise – House Price Prediction App"# House-price-prediction" 
+GitHub: https://github.com/UkAnonymous
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and try the live application!
